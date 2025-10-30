@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wingardium Leviosa - Mini Game</title>
+    <link rel="preload" href="assets/feather.png" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="game" aria-label="Wingardium Leviosa game area">
+      <!-- Particle canvas (sparkles) -->
+      <canvas id="fx" aria-hidden="true"></canvas>
+
+      <!-- Feather sprite (PNG) -->
+      <img id="feather" src="assets/feather.png" alt="Feather" />
+
+      <!-- UI overlay -->
+      <div id="hud">
+        <div class="title">Wingardium Leviosa</div>
+        <div id="help" class="help">
+          Hold <span class="key">Click</span> or <span class="key">Space/W</span> to levitate - <span class="key">S</span> to drop - <span class="key">F</span> fullscreen
+        </div>
+        <button id="fullscreenBtn" type="button" aria-label="Toggle Fullscreen">Fullscreen</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

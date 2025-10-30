@@ -1,0 +1,172 @@
+/*
+  Wingardium Leviosa — Styles
+  - Creates a night-sky gradient, subtle CSS stars, and a castle silhouette.
+  - Styles the feather sprite, glow state, HUD, and fullscreen button.
+*/
+
+:root {
+  --sky-top: #0c1630;
+  --sky-mid: #111b3f;
+  --sky-bottom: #0a1124;
+  --accent: #9fdcff;
+  --accent-strong: #bfe9ff;
+  --hud-bg: rgba(10, 17, 36, 0.6);
+  --text: #e9f3ff;
+  --text-dim: #caddff;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  background: #000; /* Fallback while assets load */
+  overflow: hidden;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  /* Feather background image with dark overlay; replace path to use your own */
+  background:
+    linear-gradient(to bottom, rgba(4, 8, 18, 0.35), rgba(4, 8, 18, 0.3)),
+    url('assets/feather-bg1.png') center center / cover no-repeat,
+    linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 60%, var(--sky-bottom) 100%);
+}
+
+/* Particle canvas sits under the feather but above background */
+#fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* Castle element removed when using photo background */
+
+/* Feather sprite */
+
+#stage {
+  position: relative;  /* important, so absolute children anchor here */
+  width: 100%;
+  height: 100%;
+}
+
+#featherWrap {
+  position: absolute;
+  left: 50%;
+  top: 55%; /* Initial placement (will be controlled by JS) */
+  transform: translate(-50% -50%);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,0.3));
+}
+
+#feather {
+  position: absolute;
+  left: 50%;
+  top: 55%; /* JS updates this in pixels each frame */
+  width: clamp(210px, 7vmin, 110px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, filter, top;
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,0.3));
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* Magical glow when levitating */
+#feather.lifting {
+  filter:
+    drop-shadow(0 0 10px rgba(159, 220, 255, 0.6))
+    drop-shadow(0 0 24px rgba(191, 233, 255, 0.35))
+    drop-shadow(0 0 48px rgba(191, 233, 255, 0.2));
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(159,220,255,0.55)) drop-shadow(0 0 24px rgba(191,233,255,0.3)) drop-shadow(0 0 48px rgba(191,233,255,0.18)); }
+  50%      { filter: drop-shadow(0 0 16px rgba(159,220,255,0.8)) drop-shadow(0 0 32px rgba(191,233,255,0.5)) drop-shadow(0 0 64px rgba(191,233,255,0.3)); }
+}
+
+/* HUD overlay */
+#hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--hud-bg);
+  border: 1px solid rgba(191, 233, 255, 0.2);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+/* Toggleable cursor hiding */
+#game.hide-cursor, #game.hide-cursor * { cursor: none !important; }
+
+#hud .title {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+#hud .help {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.key {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(191, 233, 255, 0.35);
+  color: var(--accent-strong);
+  background: rgba(159, 220, 255, 0.08);
+}
+
+#fullscreenBtn {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(191,233,255,0.35);
+  background: rgba(159,220,255,0.1);
+  color: var(--text);
+  cursor: pointer;
+}
+#fullscreenBtn:hover { background: rgba(159,220,255,0.18); }
+/* Prevent accidental text selection */
+#fullscreenBtn:active { scale: 0.98; }
+
+/* Mode switch button shares same style */
+#modeBtn {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(191,233,255,0.35);
+  background: rgba(159,220,255,0.1);
+  color: var(--text);
+  cursor: pointer;
+}
+#modeBtn:hover { background: rgba(159,220,255,0.18); }
+#modeBtn:active { scale: 0.98; }
+
+/* (YouTube/local video background styles removed: using static image) */
+
+/* Mobile support */
+@media (max-width: 640px) {
+  #hud { gap: 8px; padding: 8px 10px; }
+  #hud .title { display: none; }
+  #hud .help { font-size: 0.85rem; }
+}
